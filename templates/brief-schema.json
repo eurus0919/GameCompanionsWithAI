@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameCompanionsWithAI Brief Schema",
+  "description": "Recommended top-level structure for AI-first, read-only game save briefings (target payload size: 2-5 KB compact JSON).",
+  "type": "object",
+  "required": ["meta", "current", "progress"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Save health, schema version, and privacy-safe metadata (omit OS paths and platform IDs by default).",
+      "required": ["schema_version", "game", "read_only"],
+      "properties": {
+        "schema_version": { "type": "string", "example": "1.0" },
+        "game": { "type": "string" },
+        "read_only": { "type": "boolean", "const": true },
+        "copy_on_read": { "type": "boolean" },
+        "latest_saved_utc": { "type": ["string", "null"] },
+        "health_ok": { "type": "boolean" }
+      }
+    },
+    "current": {
+      "type": "object",
+      "description": "Snapshot of where the player is right now: character, loadout/build, location, objective, playtime, settings.",
+      "properties": {
+        "playtime": { "type": ["string", "null"] },
+        "hours_played": { "type": ["number", "null"] },
+        "location": { "type": ["string", "null"] },
+        "objective": { "type": ["string", "null"] },
+        "character": { "type": "object" },
+        "build": { "type": "object" }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "description": "High-signal progression hooks: defeated/remaining bosses, completed orders/quests, collectibles, or recent session summary.",
+      "properties": {
+        "recent_session": { "type": "object" }
+      }
+    }
+  }
+}
